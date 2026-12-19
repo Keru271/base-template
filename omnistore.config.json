@@ -1,0 +1,28 @@
+{
+  "$schema": "https://omnistore.app/schemas/storefront-config/v1",
+  "baseVersion": "1.0.0",
+  "storeId": "{{STORE_ID}}",
+  "storeSlug": "{{STORE_SLUG}}",
+  "activeTheme": "base-template",
+  "miordrTemplate": "base-template",
+  "miordrTemplateVersion": "1.0.0",
+  "templateName": "Miordr Base Template",
+  "customSections": [],
+  "featureFlags": {
+    "aiEditor": true,
+    "sectionEditor": true,
+    "aiShoppingAssistant": true,
+    "predictiveSearch": true,
+    "cartDrawer": true,
+    "serviceBookings": true,
+    "giftCards": true,
+    "shipmentTracking": true,
+    "productReviews": true,
+    "backInStockAlerts": true,
+    "analytics": true,
+    "customDomain": false
+  },
+  "platformPatches": [],
+  "lastPatchAppliedAt": null,
+  "lastPatchVersion": null
+}

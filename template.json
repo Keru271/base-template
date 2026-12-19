@@ -1,0 +1,32 @@
+{
+  "$schema": "https://omnistore.app/schemas/miordr-template/v1",
+  "id": "miordr-base-template-001",
+  "slug": "base-template",
+  "aliases": ["default", "dawn", "miordr-base"],
+  "name": "Miordr Base Template",
+  "description": "Shopify-Dawn-inspired canonical Next.js 16 base storefront template. Neutral, ultra-fast, section-driven, and pre-integrated with every Storefront Backend API.",
+  "previewImage": "https://d3np7brhs8m17p.cloudfront.net/assets/unsplash/photo-1472851294608-062f824d29cc.jpg",
+  "demoUrl": "https://miordr-base-template.netlify.app",
+  "repoFullName": "Keru271/miordr-base-template",
+  "categories": ["general", "all", "retail", "starter"],
+  "isPremium": false,
+  "isPublished": true,
+  "source": "miordr",
+  "niche": "General Commerce",
+  "nicheContext": "Universal multi-category reference storefront with predictive search, slide-over cart drawer, full PDP, reviews, coupons, gift cards, shipping quotes, tracking, bookings, account portal, and AI shopping assistant.",
+  "badge": "Official Base",
+  "version": "1.0.0",
+  "pageCount": 18,
+  "sectionCount": 12,
+  "tokensCss": ":root { --color-bg: #ffffff; --color-surface: #f7f7f7; --color-fg: #121212; --color-muted: #6b6b6b; --color-border: #e5e5e5; --color-primary: #121212; --color-primary-fg: #ffffff; --color-accent: #121212; }",
+  "defaultSections": [
+    { "type": "HeroBanner", "props": { "heading": "Thoughtfully designed essentials.", "subheading": "Built to last. Curated for everyday living.", "ctaLabel": "Shop all", "ctaHref": "/products" } },
+    { "type": "CollectionGrid", "props": { "heading": "Shop by collection", "limit": 4 } },
+    { "type": "ProductGrid", "props": { "heading": "Featured products", "limit": 8, "sort": "featured" } },
+    { "type": "FeatureCards", "props": { "heading": "Why shop with us" } },
+    { "type": "RichText", "props": { "heading": "Quality without compromise", "body": "Every item in our catalog is crafted with attention to detail, transparent pricing, and fast reliable delivery." } },
+    { "type": "TestimonialCarousel", "props": { "heading": "What customers say" } },
+    { "type": "BlogTeaser", "props": { "heading": "From the journal", "limit": 3 } },
+    { "type": "NewsletterSignup", "props": { "heading": "Stay in the loop", "subheading": "Be the first to know about new collections and exclusive offers." } }
+  ]
+}
