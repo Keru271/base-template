@@ -5,7 +5,10 @@ import { useStore } from '@/context/StoreContext';
 
 export function AnnouncementBar() {
   const { themeData } = useStore();
-  const bar = themeData.theme?.announcementBar;
+  const bar =
+    themeData.theme?.announcementBar ||
+    (themeData.theme as any)?.notificationBanner ||
+    (themeData.store as any)?.notificationBanner;
   if (bar && bar.enabled === false) return null;
 
   const text = bar?.text || 'Free shipping on qualifying orders · Easy 30-day returns';

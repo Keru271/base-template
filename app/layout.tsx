@@ -25,6 +25,13 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${store?.name || 'Miordr Store'}`,
     },
     description: store?.description || 'Modern online storefront powered by Miordr.',
+    icons: store?.favicon
+      ? {
+          icon: store.favicon,
+          shortcut: store.favicon,
+          apple: store.favicon,
+        }
+      : undefined,
   };
 }
 

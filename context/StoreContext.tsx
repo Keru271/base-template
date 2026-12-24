@@ -25,7 +25,7 @@ export function StoreProvider({
   children: React.ReactNode;
 }) {
   const store = themeData.store || defaultStore;
-  const currency = themeData.currency || store.currency || 'USD';
+  const currency = store.currency || themeData.currency || 'USD';
 
   return (
     <StoreContext.Provider value={{ store, themeData, currency }}>
