@@ -31,8 +31,10 @@ function normalizeThemeResponse(raw: any): StorefrontThemeResponse {
   // Flat shape returned by storefront-backend GET /api/storefront/theme
   const currency = raw.currency || 'USD';
   const bannerEnabled = Boolean(raw.notificationBannerEnabled);
+  const bannerType = String(raw.notificationBannerType || 'MODAL').toUpperCase();
+  const showAsBanner = bannerEnabled && (bannerType === 'BANNER' || bannerType === 'BOTH' || bannerType === 'BAR');
   const bannerMessage = raw.notificationBannerMessage || raw.notificationBannerTitle || '';
-  const announcementText = raw.headerAnnouncement || (bannerEnabled ? bannerMessage : '');
+  const announcementText = raw.headerAnnouncement || (showAsBanner ? bannerMessage : '');
 
   let sections: any[] = [];
   if (Array.isArray(raw.sections)) {
@@ -51,6 +53,7 @@ function normalizeThemeResponse(raw: any): StorefrontThemeResponse {
     emerald: { bg: '#059669', fg: '#ffffff' },
     amber: { bg: '#d97706', fg: '#ffffff' },
     rose: { bg: '#e11d48', fg: '#ffffff' },
+    dark: { bg: '#0f172a', fg: '#ffffff' },
     slate: { bg: '#0f172a', fg: '#ffffff' },
   };
   const bannerPalette = bannerThemeColors[String(raw.notificationBannerTheme || '').toLowerCase()];
@@ -83,12 +86,12 @@ function normalizeThemeResponse(raw: any): StorefrontThemeResponse {
         enabled: Boolean(announcementText),
         text: announcementText || undefined,
         link: raw.notificationBannerButtonLink || undefined,
-        bgColor: bannerEnabled && bannerPalette ? bannerPalette.bg : undefined,
-        textColor: bannerEnabled && bannerPalette ? bannerPalette.fg : undefined,
+        bgColor: showAsBanner && bannerPalette ? bannerPalette.bg : undefined,
+        textColor: showAsBanner && bannerPalette ? bannerPalette.fg : undefined,
       },
       notificationBanner: {
         enabled: bannerEnabled,
-        type: raw.notificationBannerType || 'BAR',
+        type: bannerType,
         title: raw.notificationBannerTitle || undefined,
         message: raw.notificationBannerMessage || undefined,
         buttonText: raw.notificationBannerButtonText || undefined,

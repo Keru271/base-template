@@ -8,6 +8,7 @@ import { AuthProvider } from '@/context/AuthContext';
 import { CartProvider } from '@/context/CartContext';
 import { WishlistProvider } from '@/context/WishlistContext';
 import { AnnouncementBar } from '@/components/theme/AnnouncementBar';
+import { EntranceModal } from '@/components/theme/EntranceModal';
 import { Header } from '@/components/theme/Header';
 import { Footer } from '@/components/theme/Footer';
 import { CartDrawer } from '@/components/theme/CartDrawer';
@@ -59,6 +60,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <main className="flex-1">{children}</main>
                   <Footer />
                   <CartDrawer />
+                  <EntranceModal />
                   <AiShoppingAssistant />
                 </WishlistProvider>
               </CartProvider>

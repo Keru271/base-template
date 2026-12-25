@@ -48,6 +48,16 @@ export interface StorefrontThemeResponse {
       bgColor?: string;
       textColor?: string;
     };
+    notificationBanner?: {
+      enabled?: boolean;
+      type?: 'BANNER' | 'MODAL' | 'BOTH' | string;
+      title?: string;
+      message?: string;
+      buttonText?: string;
+      buttonLink?: string;
+      badge?: string;
+      theme?: string;
+    };
     header?: Record<string, unknown>;
     footer?: Record<string, unknown>;
   };
