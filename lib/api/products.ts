@@ -149,7 +149,19 @@ export async function upvoteReviewHelpful(productId: string, reviewId: string): 
 export async function askAiShoppingAssistant(payload: {
   query: string;
   history?: Array<{ role: 'user' | 'assistant'; content: string }>;
-}): Promise<{ reply?: string; message?: string; products?: Product[] }> {
+  currency?: string;
+  limit?: number;
+}): Promise<{
+  reply?: string;
+  text?: string;
+  message?: string;
+  products?: Product[];
+  suggestedPrompts?: string[];
+  model?: string;
+  source?: string;
+  code?: string;
+  creditsRemaining?: number;
+}> {
   return apiFetch('/api/storefront/products/ai-shopping-assistant', {
     method: 'POST',
     body: JSON.stringify(payload),

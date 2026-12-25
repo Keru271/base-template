@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Sparkles, X, Send } from 'lucide-react';
-import { askAiShoppingAssistant, type Product } from '@/lib/api';
+import { ApiError, askAiShoppingAssistant, type Product } from '@/lib/api';
 import { useStore } from '@/context/StoreContext';
 import { formatMoney, safeImageUrl } from '@/lib/currency';
 
@@ -11,6 +11,7 @@ interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
   products?: Product[];
+  suggestedPrompts?: string[];
 }
 
 export function AiShoppingAssistant() {
@@ -19,12 +20,15 @@ export function AiShoppingAssistant() {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: 'Hi! Tell me what you are looking for and I will help you find the best match.' },
+    {
+      role: 'assistant',
+      content: 'Hi! Tell me what you are looking for and I will help you find the best match.',
+      suggestedPrompts: ['Show best sellers', 'Recommend a gift', 'What is in stock?'],
+    },
   ]);
 
-  const send = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const query = input.trim();
+  const sendMessage = async (rawQuery: string) => {
+    const query = rawQuery.trim();
     if (!query || loading) return;
     setInput('');
     const nextHistory = [...messages, { role: 'user' as const, content: query }];
@@ -33,24 +37,33 @@ export function AiShoppingAssistant() {
     try {
       const res = await askAiShoppingAssistant({
         query,
+        currency,
         history: nextHistory.map((m) => ({ role: m.role, content: m.content })),
       });
       setMessages((prev) => [
         ...prev,
         {
           role: 'assistant',
-          content: res.reply || res.message || 'Here are some products you might like:',
+          content: res.reply || res.text || res.message || 'Here are some products you might like:',
           products: res.products,
+          suggestedPrompts: Array.isArray(res.suggestedPrompts) ? res.suggestedPrompts.slice(0, 3) : [],
         },
       ]);
-    } catch {
-      setMessages((prev) => [
-        ...prev,
-        { role: 'assistant', content: 'Sorry, the shopping assistant is unavailable right now. Try browsing our catalog!' },
-      ]);
+    } catch (err) {
+      let fallbackMsg = 'Sorry, the shopping assistant is unavailable right now. Try browsing our catalog!';
+      if (err instanceof ApiError) {
+        const data = err.data as { reply?: string; text?: string; message?: string } | undefined;
+        fallbackMsg = data?.reply || data?.text || err.message || fallbackMsg;
+      }
+      setMessages((prev) => [...prev, { role: 'assistant', content: fallbackMsg }]);
     } finally {
       setLoading(false);
     }
+  };
+
+  const send = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await sendMessage(input);
   };
 
   return (
@@ -65,7 +78,7 @@ export function AiShoppingAssistant() {
       </button>
 
       {open && (
-        <div className="fixed bottom-20 left-5 z-40 flex h-[460px] w-[340px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] shadow-2xl animate-fade-in">
+        <div className="fixed bottom-20 left-5 z-40 flex h-[480px] w-[360px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] shadow-2xl animate-fade-in">
           <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4" />
@@ -80,7 +93,7 @@ export function AiShoppingAssistant() {
             {messages.map((m, idx) => (
               <div key={idx} className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}>
                 <div
-                  className={`max-w-[85%] rounded-lg px-3 py-2 ${
+                  className={`max-w-[85%] rounded-lg px-3 py-2 whitespace-pre-wrap ${
                     m.role === 'user'
                       ? 'bg-[var(--color-primary)] text-[var(--color-primary-fg)]'
                       : 'bg-[var(--color-surface)] text-[var(--color-fg)]'
@@ -110,6 +123,24 @@ export function AiShoppingAssistant() {
                     ))}
                   </div>
                 )}
+                {m.role === 'assistant' &&
+                  idx === messages.length - 1 &&
+                  !loading &&
+                  m.suggestedPrompts &&
+                  m.suggestedPrompts.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {m.suggestedPrompts.map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          onClick={() => sendMessage(prompt)}
+                          className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1 text-[11px] text-[var(--color-fg)] hover:bg-[var(--color-surface)] transition-colors cursor-pointer"
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
+                  )}
               </div>
             ))}
             {loading && <p className="text-xs text-[var(--color-muted)]">Thinking...</p>}
