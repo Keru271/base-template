@@ -50,24 +50,39 @@ export function Footer() {
             <li><Link href="/policies/shipping-policy" className="hover:text-[var(--color-fg)]">Shipping policy</Link></li>
             <li><Link href="/policies/refund-policy" className="hover:text-[var(--color-fg)]">Returns &amp; refunds</Link></li>
             <li><Link href="/policies/privacy-policy" className="hover:text-[var(--color-fg)]">Privacy policy</Link></li>
+            <li><Link href="/policies/terms-and-conditions" className="hover:text-[var(--color-fg)]">Terms &amp; conditions</Link></li>
+            <li><Link href="/policies/cookie-policy" className="hover:text-[var(--color-fg)]">Cookie policy</Link></li>
           </ul>
         </div>
 
         <div>
           <h4 className="text-xs font-semibold uppercase tracking-wider mb-3">Newsletter</h4>
           <p className="text-sm text-[var(--color-muted)] mb-3">Subscribe for updates, new drops, and exclusive offers.</p>
-          <form onSubmit={handleNewsletter} className="flex gap-2">
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email address"
-              className="input-field flex-1 bg-[var(--color-bg)]"
-            />
-            <button type="submit" className="btn-primary shrink-0 px-4">
-              Join
-            </button>
+          <form onSubmit={handleNewsletter} className="space-y-2">
+            <div className="flex gap-2">
+              <label htmlFor="footer-newsletter-email" className="sr-only">
+                Email address for newsletter
+              </label>
+              <input
+                id="footer-newsletter-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email address"
+                className="input-field flex-1 bg-[var(--color-bg)]"
+              />
+              <button type="submit" className="btn-primary shrink-0 px-4">
+                Join
+              </button>
+            </div>
+            <p className="text-[11px] text-[var(--color-muted)] leading-snug">
+              By subscribing, you agree to our{' '}
+              <Link href="/policies/privacy-policy" className="underline hover:text-[var(--color-fg)]">
+                Privacy Policy
+              </Link>
+              . Unsubscribe anytime.
+            </p>
           </form>
         </div>
       </div>

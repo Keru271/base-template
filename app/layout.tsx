@@ -14,6 +14,7 @@ import { Footer } from '@/components/theme/Footer';
 import { CartDrawer } from '@/components/theme/CartDrawer';
 import { AiShoppingAssistant } from '@/components/ai/AiShoppingAssistant';
 import { PageViewTracker } from '@/components/analytics/PageViewTracker';
+import { CookieConsentBanner } from '@/components/theme/CookieConsentBanner';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
@@ -62,6 +63,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <CartDrawer />
                   <EntranceModal />
                   <AiShoppingAssistant />
+                  <CookieConsentBanner />
                 </WishlistProvider>
               </CartProvider>
             </AuthProvider>
