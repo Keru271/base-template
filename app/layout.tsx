@@ -62,7 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <Footer />
                   <CartDrawer />
                   <EntranceModal />
-                  <AiShoppingAssistant />
+                  {themeData.store?.storefrontAiEnabled !== false && <AiShoppingAssistant />}
                   <CookieConsentBanner />
                 </WishlistProvider>
               </CartProvider>

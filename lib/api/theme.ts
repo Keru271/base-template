@@ -73,6 +73,7 @@ function normalizeThemeResponse(raw: any): StorefrontThemeResponse {
       address: [raw.addressStreet, raw.addressCity, raw.addressState, raw.addressZip, raw.addressCountry]
         .filter(Boolean)
         .join(', ') || undefined,
+      storefrontAiEnabled: raw.storefrontAiEnabled !== false,
     } as StoreInfo,
     theme: {
       primaryColor: raw.themePrimaryColor || '#121212',

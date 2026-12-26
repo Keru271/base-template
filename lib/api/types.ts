@@ -19,6 +19,7 @@ export interface StoreInfo {
   address?: string;
   socialLinks?: Record<string, string>;
   maintenanceMode?: boolean;
+  storefrontAiEnabled?: boolean;
 }
 
 export interface ThemeSection {
