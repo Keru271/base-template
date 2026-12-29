@@ -1,13 +1,68 @@
 import { apiFetch } from './client';
 import type { CustomerOrder, PaymentMethod } from './types';
 
+type PaymentGatewayConfig = {
+  enabled?: boolean;
+  isPrimary?: boolean;
+  keyId?: string | null;
+  clientId?: string | null;
+  fee?: number;
+};
+
 export async function getPaymentMethods(): Promise<PaymentMethod[]> {
   try {
-    const res = await apiFetch<PaymentMethod[] | { methods?: PaymentMethod[]; paymentMethods?: PaymentMethod[] }>(
-      '/api/storefront/checkout/payment-methods'
-    );
+    const res = await apiFetch<
+      | PaymentMethod[]
+      | {
+          methods?: PaymentMethod[];
+          paymentMethods?: PaymentMethod[];
+          gateways?: {
+            razorpay?: PaymentGatewayConfig;
+            paypal?: PaymentGatewayConfig;
+            cod?: PaymentGatewayConfig;
+          };
+        }
+    >('/api/storefront/checkout/payment-methods');
     if (Array.isArray(res)) return res;
-    return res.methods || res.paymentMethods || [];
+    if (res.methods || res.paymentMethods) return res.methods || res.paymentMethods || [];
+    if (res.gateways) {
+      const { razorpay, paypal, cod } = res.gateways;
+      const methods: Array<PaymentMethod & { _primary?: boolean }> = [];
+      if (razorpay?.enabled) {
+        methods.push({
+          id: 'RAZORPAY',
+          code: 'RAZORPAY',
+          name: 'Online Payment (Razorpay / UPI / Cards)',
+          description: 'UPI, NetBanking, Cards & Wallets',
+          enabled: true,
+          publicKey: razorpay.keyId ?? undefined,
+          _primary: razorpay.isPrimary,
+        });
+      }
+      if (paypal?.enabled) {
+        methods.push({
+          id: 'PAYPAL',
+          code: 'PAYPAL',
+          name: 'PayPal',
+          description: 'PayPal Wallet, Credit & Cards',
+          enabled: true,
+          publicKey: paypal.clientId ?? undefined,
+          _primary: paypal.isPrimary,
+        });
+      }
+      if (cod?.enabled) {
+        methods.push({
+          id: 'COD',
+          code: 'COD',
+          name: 'Cash on Delivery (COD)',
+          description: cod.fee ? `Pay when your order arrives (+${cod.fee} fee).` : 'Pay when your order arrives.',
+          enabled: true,
+        });
+      }
+      methods.sort((a, b) => Number(Boolean(b._primary)) - Number(Boolean(a._primary)));
+      return methods.map(({ _primary: _, ...method }) => method);
+    }
+    return [];
   } catch {
     return [];
   }

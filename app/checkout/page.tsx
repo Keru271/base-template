@@ -41,7 +41,7 @@ function CheckoutContent() {
   const [selectedQuote, setSelectedQuote] = useState<ShippingRateQuote | null>(null);
 
   const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
-  const [selectedPayment, setSelectedPayment] = useState<string>('cod');
+  const [selectedPayment, setSelectedPayment] = useState<string>('COD');
 
   const [couponCode, setCouponCode] = useState(params.get('coupon') || '');
   const [couponDiscount, setCouponDiscount] = useState(0);
@@ -124,22 +124,21 @@ function CheckoutContent() {
     try {
       const res = await processCheckoutPayment({
         cartToken: cart.cartToken,
-        paymentMethod: selectedPayment,
+        paymentMethod: selectedPayment.toUpperCase(),
         couponCode: couponDiscount > 0 ? couponCode.trim().toUpperCase() : undefined,
         giftCardCode: giftCardDiscount > 0 ? giftCardCode.trim().toUpperCase() : undefined,
-        customer: { email, name, phone },
+        customerName: name.trim(),
+        customerEmail: email.trim(),
+        customerPhone: phone.trim(),
         shippingAddress: {
-          name,
-          phone,
-          addressLine1,
-          addressLine2,
-          city,
-          state,
-          postalCode,
-          country,
+          street: [addressLine1.trim(), addressLine2.trim()].filter(Boolean).join(', '),
+          city: city.trim(),
+          state: state.trim(),
+          zip: postalCode.trim(),
+          country: country.trim(),
         },
-        shippingRate: shippingCost,
-        shippingCourier: selectedQuote?.courierName || selectedQuote?.carrier || selectedQuote?.name,
+        shippingFee: selectedQuote ? shippingCost : undefined,
+        shippingMethod: selectedQuote?.courierName || selectedQuote?.carrier || selectedQuote?.name,
         items: cart.items,
       });
       const orderNum = res.orderNumber || res.order?.orderNumber || 'confirmed';
@@ -244,8 +243,8 @@ function CheckoutContent() {
               {(paymentMethods.length > 0
                 ? paymentMethods
                 : [
-                    { id: 'cod', code: 'cod', name: 'Cash on Delivery (COD)', description: 'Pay when your order arrives.' },
-                    { id: 'razorpay', code: 'razorpay', name: 'Online Payment (Razorpay / UPI / Cards)' },
+                    { id: 'COD', code: 'COD', name: 'Cash on Delivery (COD)', description: 'Pay when your order arrives.' },
+                    { id: 'RAZORPAY', code: 'RAZORPAY', name: 'Online Payment (Razorpay / UPI / Cards)' },
                   ]
               ).map((m) => {
                 const value = m.code || m.id;
